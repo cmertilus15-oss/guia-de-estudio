@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioNotes Ultra | Dominio del Sistema Inmune</title>
+
+    <!-- Fuentes y Recursos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        electricLilac: '#a855f7',
+                        amberGlow: '#f59e0b',
+                        mintGlass: '#34d399',
+                        deepSpace: '#0f172a',
+                        cardBg: 'rgba(255, 255, 255, 0.7)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.1);
+        }
+
+        .animated-gradient-text {
+            background: linear-gradient(90deg, #a855f7, #f59e0b, #34d399, #a855f7);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradient-flow 5s linear infinite;
+        }
+
+        @keyframes gradient-flow {
+            to { background-position: 300% center; }
+        }
+
+        .orb {
+            position: fixed;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .tab-active {
+            background: #a855f7;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(168, 85, 247, 0.4);
+        }
+
+        .anatomy-badge {
+            @apply px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider;
+        }
+
+        /* Estilo para el área de descarga vibrante */
+        .download-zone {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pulse-ring {
+            position: absolute;
+            border: 2px solid #a855f7;
+            border-radius: 50%;
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.5); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-900 min-h-screen">
+
+    <!-- Orbes de Fondo -->
+    <div class="orb bg-electricLilac w-96 h-96 -top-20 -left-20"></div>
+    <div class="orb bg-mintGlass w-80 h-80 top-1/2 right-0"></div>
+    <div class="orb bg-amberGlow w-64 h-64 bottom-0 left-1/4"></div>
+
+    <header class="pt-12 pb-6 px-4 text-center relative z-10">
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-4">
+            Bio<span class="animated-gradient-text">Notes</span> Ultra
+        </h1>
+        <p class="text-slate-500 font-medium max-w-2xl mx-auto text-lg italic">
+            "La enciclopedia definitiva del Capítulo 14: Estructuras, Patologías y Realidad Clínica."
+        </p>
+    </header>
+
+    <!-- Navegación Táctica -->
+    <nav class="sticky top-6 z-50 px-4 max-w-4xl mx-auto mb-10">
+        <div class="glass-morphism rounded-3xl p-2 flex flex-wrap justify-center gap-2">
+            <button onclick="switchTab('atlas')" id="btn-atlas" class="tab-btn tab-active px-6 py-3 rounded-2xl font-bold transition-all flex items-center gap-2">
+                <i class="fa-solid fa-map"></i> Atlas Médico
+            </button>
+            <button onclick="switchTab('clinical')" id="btn-clinical" class="tab-btn px-6 py-3 rounded-2xl font-bold text-slate-500 transition-all flex items-center gap-2">
+                <i class="fa-solid fa-Stethoscope"></i> Casos Reales
+            </button>
+            <button onclick="switchTab('exam')" id="btn-exam" class="tab-btn px-6 py-3 rounded-2xl font-bold text-slate-500 transition-all flex items-center gap-2">
+                <i class="fa-solid fa-file-signature"></i> Repaso Pro
+            </button>
+            <button onclick="switchTab('vault')" id="btn-vault" class="tab-btn px-6 py-3 rounded-2xl font-bold text-slate-500 transition-all flex items-center gap-2">
+                <i class="fa-solid fa-box-archive"></i> Descarga PDF
+            </button>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 pb-24 relative z-10">
+
+        <!-- SECCIÓN ATLAS MÉDICO (INFO EXTENDIDA) -->
+        <div id="tab-atlas" class="space-y-8 animate-in fade-in duration-500">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Columna 1: Anatomía -->
+                <div class="lg:col-span-2 glass-morphism rounded-[2.5rem] p-8">
+                    <h2 class="text-3xl font-black mb-6 flex items-center gap-3">
+                        <span class="w-10 h-10 bg-electricLilac text-white rounded-xl flex items-center justify-center text-sm">01</span>
+                        Estructuras Linfáticas
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-6 bg-white/50 rounded-3xl border border-white hover:bg-white transition-colors">
+                            <span class="anatomy-badge bg-electricLilac/10 text-electricLilac">Bazo (Spleen)</span>
+                            <p class="mt-3 text-sm text-slate-600 leading-relaxed">Destruye eritrocitos viejos por hemólisis, filtra microorganismos y almacena sangre. <br><strong>Patología:</strong> Esplenomegalia.</p>
+                        </div>
+                        <div class="p-6 bg-white/50 rounded-3xl border border-white hover:bg-white transition-colors">
+                            <span class="anatomy-badge bg-amberGlow/10 text-amber-600">Timo (Thymus)</span>
+                            <p class="mt-3 text-sm text-slate-600 leading-relaxed">Localizado en el mediastino. Esencial para la maduración de linfocitos T durante la infancia.</p>
+                        </div>
+                        <div class="p-6 bg-white/50 rounded-3xl border border-white hover:bg-white transition-colors">
+                            <span class="anatomy-badge bg-mintGlass/10 text-emerald-600">Nodos Linfáticos</span>
+                            <p class="mt-3 text-sm text-slate-600 leading-relaxed">Filtros en axilas (axilares), cuello (cervicales) e ingle (inguinales). <br><strong>Dato:</strong> Atrapan células cancerosas.</p>
+                        </div>
+                        <div class="p-6 bg-white/50 rounded-3xl border border-white hover:bg-white transition-colors">
+                            <span class="anatomy-badge bg-blue-100 text-blue-600">Médula Ósea</span>
+                            <p class="mt-3 text-sm text-slate-600 leading-relaxed">Lugar de origen de todos los linfocitos (Linfopoyesis). Producción masiva de células B.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Raíces Médicas (Etimología) -->
+                <div class="glass-morphism rounded-[2.5rem] p-8 bg-deepSpace text-white">
+                    <h2 class="text-2xl font-bold mb-6 text-mintGlass">Raíces Maestras</h2>
+                    <div class="space-y-6">
+                        <div class="border-l-2 border-mintGlass/30 pl-4">
+                            <code class="text-amberGlow font-bold text-lg">Immun/o</code>
+                            <p class="text-xs text-slate-400">Protección / Seguro</p>
+                        </div>
+                        <div class="border-l-2 border-mintGlass/30 pl-4">
+                            <code class="text-amberGlow font-bold text-lg">Lymphaden/o</code>
+                            <p class="text-xs text-slate-400">Glándula linfática (Nodo)</p>
+                        </div>
+                        <div class="border-l-2 border-mintGlass/30 pl-4">
+                            <code class="text-amberGlow font-bold text-lg">Splen/o</code>
+                            <p class="text-xs text-slate-400">Bazo</p>
+                        </div>
+                        <div class="border-l-2 border-mintGlass/30 pl-4">
+                            <code class="text-amberGlow font-bold text-lg">Tox/o</code>
+                            <p class="text-xs text-slate-400">Veneno / Tóxico</p>
+                        </div>
+                        <div class="border-l-2 border-mintGlass/30 pl-4">
+                            <code class="text-amberGlow font-bold text-lg">-phylaxis</code>
+                            <p class="text-xs text-slate-400">Protección (e.g. Anafilaxia)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN CASOS REALES (MÁS CONTENIDO) -->
+        <div id="tab-clinical" class="hidden animate-in slide-in-from-right duration-500">
+            <h2 class="text-4xl font-black mb-10 text-center">Historias del Capítulo 14</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Caso: Zachary -->
+                <div class="glass-morphism rounded-3xl p-6 border-b-4 border-electricLilac">
+                    <div class="w-12 h-12 bg-electricLilac/10 text-electricLilac rounded-xl flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-user-tag text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Zachary</h3>
+                    <p class="text-sm text-slate-500 mb-4 italic">Página 539, Ejercicio J</p>
+                    <p class="text-sm leading-relaxed text-slate-700 bg-white/50 p-4 rounded-xl">
+                        Desarrolló <strong class="text-electricLilac">Sarcoma de Kaposi</strong>, un tumor maligno asociado frecuentemente con el SIDA, caracterizado por lesiones cutáneas púrpuras.
+                    </p>
+                </div>
+
+                <!-- Caso: Peter -->
+                <div class="glass-morphism rounded-3xl p-6 border-b-4 border-amberGlow">
+                    <div class="w-12 h-12 bg-amberGlow/10 text-amber-600 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-syringe text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Peter</h3>
+                    <p class="text-sm text-slate-500 mb-4 italic">Uso de Emergencia</p>
+                    <p class="text-sm leading-relaxed text-slate-700 bg-white/50 p-4 rounded-xl">
+                        Sufrió una <strong class="text-amberGlow">Anafilaxia</strong> severa. Requirió la administración inmediata de <strong class="text-amberGlow">epinefrina</strong> para revertir el shock alérgico.
+                    </p>
+                </div>
+
+                <!-- Caso: Paul -->
+                <div class="glass-morphism rounded-3xl p-6 border-b-4 border-mintGlass">
+                    <div class="w-12 h-12 bg-mintGlass/10 text-emerald-600 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-magnifying-glass-chart text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Paul</h3>
+                    <p class="text-sm text-slate-500 mb-4 italic">Hallazgo Físico</p>
+                    <p class="text-sm leading-relaxed text-slate-700 bg-white/50 p-4 rounded-xl">
+                        Presenta <strong class="text-emerald-600">Linfadenopatía inguinal</strong>. Esto significa que los ganglios de su ingle están inflamados, indicando una posible infección local.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SECCIÓN REPASO PRO (QUIIZ EXPANDIDO) -->
+        <div id="tab-exam" class="hidden animate-in slide-in-from-bottom duration-500">
+            <div class="max-w-3xl mx-auto glass-morphism rounded-[3rem] p-10">
+                <div class="text-center mb-10">
+                    <span class="px-4 py-1 bg-amberGlow/20 text-amber-700 rounded-full text-xs font-black uppercase tracking-widest">Simulador de Examen</span>
+                    <h2 class="text-4xl font-black mt-4">¿Preparado para el Test?</h2>
+                </div>
+                
+                <div id="quiz-flow" class="space-y-8">
+                    <!-- Pregunta 1 -->
+                    <div class="q-block">
+                        <p class="font-bold text-lg mb-4">1. ¿Qué estructura destruye eritrocitos viejos por hemólisis?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="ans(this, false)" class="p-4 rounded-2xl border-2 border-slate-100 hover:border-electricLilac transition-all text-left bg-white/50 font-medium">Ganglios Linfáticos</button>
+                            <button onclick="ans(this, true)" class="p-4 rounded-2xl border-2 border-slate-100 hover:border-electricLilac transition-all text-left bg-white/50 font-medium">Bazo (Spleen)</button>
+                        </div>
+                    </div>
+                    <!-- Pregunta 2 -->
+                    <div class="q-block">
+                        <p class="font-bold text-lg mb-4">2. ¿Qué significa el término "Iatrogénico" visto en el caso de Rona?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="ans(this, true)" class="p-4 rounded-2xl border-2 border-slate-100 hover:border-electricLilac transition-all text-left bg-white/50 font-medium">Producido por tratamiento médico</button>
+                            <button onclick="ans(this, false)" class="p-4 rounded-2xl border-2 border-slate-100 hover:border-electricLilac transition-all text-left bg-white/50 font-medium">Infección hereditaria</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DESCARGA (CORREGIDA Y VIBRANTE) -->
+        <div id="tab-vault" class="hidden animate-in zoom-in duration-500">
+            <div class="max-w-4xl mx-auto">
+                <div class="download-zone rounded-[4rem] p-16 text-center shadow-2xl relative">
+                    <div class="pulse-ring top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="w-20 h-20 bg-gradient-to-tr from-electricLilac to-amberGlow rounded-3xl flex items-center justify-center text-3xl text-white mx-auto mb-8 shadow-xl">
+                            <i class="fa-solid fa-file-pdf"></i>
+                        </div>
+                        <h2 class="text-5xl font-black text-white mb-6">Acceso al Archivo Original</h2>
+                        <p class="text-slate-400 text-lg mb-12 max-w-md mx-auto">
+                            Haz clic en el botón de abajo para descargar la presentación oficial del Capítulo 14 en formato PDF.
+                        </p>
+                        
+                        <!-- BOTÓN DE DESCARGA MAESTRO -->
+                        <div class="flex flex-col items-center gap-6">
+                            <a href="Linfatico e Inmune - Presentacion Biologia..pdf" 
+                               download="Linfatico e Inmune - Presentacion Biologia..pdf"
+                               id="master-download"
+                               onclick="checkFile(event)"
+                               class="group relative inline-flex items-center justify-center px-12 py-6 font-black text-white transition-all bg-electricLilac rounded-[2rem] hover:bg-white hover:text-deepSpace shadow-2xl overflow-hidden">
+                                <span class="relative z-10 flex items-center gap-3 text-2xl">
+                                    <i class="fa-solid fa-cloud-arrow-down animate-bounce"></i>
+                                    DESCARGAR AHORA
+                                </span>
+                            </a>
+                            
+                            <span class="text-slate-500 font-mono text-xs uppercase tracking-[0.3em]">Nombre del archivo: Linfatico e Inmune - Presentacion Biologia..pdf</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 opacity-60">
+                    <div class="text-center p-6 border border-slate-200 rounded-3xl">
+                        <i class="fa-solid fa-check-double text-electricLilac mb-3"></i>
+                        <p class="text-xs font-bold">CONTENIDO COMPLETO</p>
+                    </div>
+                    <div class="text-center p-6 border border-slate-200 rounded-3xl">
+                        <i class="fa-solid fa-mobile-screen-button text-electricLilac mb-3"></i>
+                        <p class="text-xs font-bold">COMPATIBLE MÓVIL</p>
+                    </div>
+                    <div class="text-center p-6 border border-slate-200 rounded-3xl">
+                        <i class="fa-solid fa-print text-electricLilac mb-3"></i>
+                        <p class="text-xs font-bold">LISTO PARA IMPRIMIR</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal QR -->
+    <div id="qr-modal" class="fixed inset-0 bg-deepSpace/90 backdrop-blur-xl z-[100] hidden items-center justify-center p-6">
+        <div class="bg-white rounded-[3rem] p-10 max-w-sm w-full text-center">
+            <h3 id="qr-title" class="text-2xl font-black mb-6">Compartir Tarjeta</h3>
+            <div id="qrcode" class="bg-white p-4 rounded-3xl mb-8 flex justify-center border-4 border-slate-50 shadow-inner"></div>
+            <button onclick="closeQR()" class="w-full py-5 bg-deepSpace text-white rounded-2xl font-bold hover:bg-electricLilac transition-colors">ENTENDIDO</button>
+        </div>
+    </div>
+
+    <!-- Sistema de Alerta Flotante -->
+    <div id="alert-box" class="fixed bottom-10 left-1/2 -translate-x-1/2 z-[100] transition-all opacity-0 translate-y-10">
+        <div class="glass-morphism bg-white/90 border-l-4 border-electricLilac px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4">
+            <div id="alert-icon" class="text-electricLilac"><i class="fa-solid fa-bell animate-swing"></i></div>
+            <p id="alert-msg" class="font-bold text-sm text-slate-700"></p>
+        </div>
+    </div>
+
+    <script>
+        // Lógica de Pestañas
+        function switchTab(id) {
+            const tabs = ['atlas', 'clinical', 'exam', 'vault'];
+            tabs.forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                document.getElementById(`btn-${t}`).classList.remove('tab-active');
+                document.getElementById(`btn-${t}`).classList.add('text-slate-500');
+            });
+
+            document.getElementById(`tab-${id}`).classList.remove('hidden');
+            const btn = document.getElementById(`btn-${id}`);
+            btn.classList.add('tab-active');
+            btn.classList.remove('text-slate-500');
+            
+            triggerAlert(`Sección: ${id.charAt(0).toUpperCase() + id.slice(1)}`);
+        }
+
+        // Validación de Archivo y Descarga
+        function checkFile(e) {
+            const btn = e.currentTarget;
+            triggerAlert("Iniciando solicitud de descarga...");
+            
+            // Si el archivo no existiera en el servidor (en este caso el entorno), 
+            // intentamos asegurar que el atributo download esté presente.
+            btn.classList.add('scale-95', 'opacity-50');
+            setTimeout(() => {
+                btn.classList.remove('scale-95', 'opacity-50');
+            }, 500);
+        }
+
+        // Quiz Logic
+        function ans(el, isCorrect) {
+            if(isCorrect) {
+                el.classList.add('bg-mintGlass/30', 'border-mintGlass', 'text-emerald-800');
+                triggerAlert("¡Respuesta Correcta! Sigue así.");
+            } else {
+                el.classList.add('bg-red-50', 'border-red-200', 'text-red-700');
+                triggerAlert("Error. Revisa el Atlas Médico.");
+            }
+        }
+
+        // Sistema de Alerta
+        function triggerAlert(msg) {
+            const box = document.getElementById('alert-box');
+            document.getElementById('alert-msg').innerText = msg;
+            box.classList.replace('opacity-0', 'opacity-100');
+            box.classList.replace('translate-y-10', 'translate-y-0');
+            
+            setTimeout(() => {
+                box.classList.replace('opacity-100', 'opacity-0');
+                box.classList.replace('translate-y-0', 'translate-y-10');
+            }, 3000);
+        }
+
+        // QR Logic
+        function generateQR(title, content) {
+            document.getElementById('qr-title').innerText = title;
+            const container = document.getElementById('qrcode');
+            container.innerHTML = '';
+            new QRCode(container, {
+                text: content,
+                width: 220,
+                height: 220,
+                colorDark : "#0f172a",
+                colorLight : "#ffffff"
+            });
+            document.getElementById('qr-modal').classList.remove('hidden');
+            document.getElementById('qr-modal').classList.add('flex');
+        }
+
+        function closeQR() {
+            document.getElementById('qr-modal').classList.add('hidden');
+            document.getElementById('qr-modal').classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
